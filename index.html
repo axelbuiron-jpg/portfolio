@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - BTS SIO SLAM</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <a href="#home">
+                <span class="logo">&lt;Axel BUIRON/&gt;</span>
+            </a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#about">À propos</a></li>
+            <li><a href="#skills">Compétences</a></li>
+            <li><a href="#projects">Projets</a></li>
+            <li><a href="#watchtower">Veille</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="nav-toggle" aria-label="Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title" title="???">Axel</h1>
+                <p class="hero-subtitle">Étudiant en <span class="highlight">BTS SIO option SLAM</span></p>
+                <p class="hero-description">
+                    Développeur passionné par la création d'applications innovantes.
+                    <br>Quand je ne code pas, tu me trouveras en train de faire du sport ou de résoudre des énigmes.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary">Voir mes projets</a>
+                    <a href="#contact" class="btn btn-secondary">Me contacter</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="avatar-container">
+                    <div class="avatar-placeholder">
+                        <span class="avatar-icon">🏃</span>
+                        <p class="avatar-text">Sport & Code</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Découvrir</span>
+            <div class="scroll-arrow">↓</div>
+        </div>
+    </section>
+
+    <!-- À propos Section -->
+    <section id="about" class="section about">
+        <div class="container">
+            <h2 class="section-title">À propos de moi</h2>
+            <div class="about-content">
+                <div class="about-card">
+                    <div class="card-icon">🎓</div>
+                    <h3>Formation</h3>
+                    <p>BTS Services Informatiques aux Organisations</p>
+                    <p class="detail">Option SLAM - Solutions Logicielles et Applications Métier</p>
+                </div>
+                <div class="about-card">
+                    <div class="card-icon">💻</div>
+                    <h3>Développement</h3>
+                    <p>Passionné par le code propre et les solutions élégantes</p>
+                    <p class="detail">Toujours en veille sur les nouvelles technos</p>
+                </div>
+                <div class="about-card">
+                    <div class="card-icon">🏆</div>
+                    <h3>Sport</h3>
+                    <p>Le dépassement de soi, la discipline, la persévérance</p>
+                    <p class="detail">Des valeurs que j'applique au quotidien</p>
+                </div>
+                <div class="about-card">
+                    <div class="card-icon">🧩</div>
+                    <h3>Énigmes</h3>
+                    <p>Résoudre des problèmes complexes est mon kiff</p>
+                    <p class="detail">Esprit logique et analytique</p>
+                </div>
+                <div class="about-card">
+                    <div class="card-icon">🎓</div>
+                    <h3>Avenir</h3>
+                    <p>Je souhaite poursuivre mon parcours vers l'enseignement.</p>
+                    <p class="detail">Mon objectif est de devenir professeur de NSI pour partager ma passion du code.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Compétences / Aperçu PDF Section -->
+    <section id="skills" class="section skills">
+        <div class="container">
+            <h2 class="section-title">Aperçu PDF</h2>
+            <p class="section-subtitle">Visualise rapidement le document PDF ci-dessous. Si le PDF n'apparaît pas, ouvre-le dans une nouvelle fenêtre.</p>
+            <div class="pdf-preview">
+                <div class="pdf-frame">
+                    <object data="E5 - Tableau de synthèse.pdf" type="application/pdf" width="100%" height="100%">
+                        <p>Votre navigateur ne peut pas afficher le PDF. <a href="E5 - Tableau de synthèse.pdf" target="_blank" rel="noopener">Télécharger le PDF</a>.</p>
+                    </object>
+                </div>
+                <div class="pdf-actions">
+                    <a href="E5 - Tableau de synthèse.pdf" class="btn btn-secondary" target="_blank" rel="noopener">Ouvrir le PDF</a>
+                    <a href="E5 - Tableau de synthèse.pdf" class="btn btn-primary" target="_blank" rel="noopener">Télécharger le PDF</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projets Section -->
+    <section id="projects" class="section projects">
+        <div class="container">
+            <h2 class="section-title">Mes Projets</h2>
+            <div class="projects-grid">
+                <!-- Projet 1 -->
+                <article class="project-card">
+                    <div class="project-image">
+                        <img src="Escape Game.png" alt="Application d'escape game" />
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Application d'escape game</h3>
+                        <p class="project-description">
+                            Application ludique qui permet de jouer à un escape game avec des cartes interactives.
+                            Les joueurs résolvent des énigmes, débloquent des indices et avancent dans l'histoire en manipulant les cartes.
+                        </p>
+                        <div class="project-techs">
+                            <span class="tech">HTML</span>
+                            <span class="tech">CSS</span>
+                            <span class="tech">JavaScript</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/axelbuiron-jpg/Unlock" class="link-btn" target="_blank" rel="noopener">Voir le code →</a>
+                            <a href="https://unlock-umber.vercel.app/" class="link-btn" target="_blank" rel="noopener">Démo →</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Projet 2 -->
+                <article class="project-card">
+                    <div class="project-image">
+                        <img src="Calculatrice.png" alt="Calculatrice C#" />
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Calculatrice C#</h3>
+                        <p class="project-description">
+                            Développement d'une calculatrice en C# avec une interface claire et des fonctions mathématiques de base.
+                            Ce projet montre ma maîtrise des bases du langage et de la logique de programmation orientée objet.
+                        </p>
+                        <div class="project-techs">
+                            <span class="tech">C#</span>
+                            <span class="tech">Windows Forms</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/axelbuiron-jpg/Calculatrice" class="link-btn" target="_blank" rel="noopener">Voir le code →</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Projet 3 -->
+                <article class="project-card">
+                    <div class="project-image">
+                        <img src="Colhoot.png" alt="Colhoot" />
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Site de quiz interactifs</h3>
+                        <p class="project-description">
+                            Développement d'un site C# pour jouer comme sur Kahoot et créer ses propres quiz.
+                            Les utilisateurs peuvent lancer des parties, répondre aux questions et gérer les scores.
+                        </p>
+                        <div class="project-techs">
+                            <span class="tech">C#</span>
+                            <span class="tech">Windows Forms</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/axelbuiron-jpg/Colhoot" class="link-btn" target="_blank" rel="noopener">Voir le code →</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Projet 4 -->
+                <article class="project-card">
+                    <div class="project-image">
+                        <img src="gsb.png" alt="GSB" />
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">GSB</h3>
+                        <p class="project-description">
+                            Application de gestion d'ordonnances en C# destinée à organiser les prescriptions et les suivis patients.
+                            Ce projet montre ma capacité à gérer des données médicales et à créer des interfaces simples et robustes.
+                        </p>
+                        <div class="project-techs">
+                            <span class="tech">C#</span>
+                            <span class="tech">Windows Forms</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/axelbuiron-jpg/GSB" class="link-btn" target="_blank" rel="noopener">Voir le code →</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Projet 5 -->
+                <article class="project-card">
+                    <div class="project-image">
+                        <img src="Tier list.png" alt="Tier list" />
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Site de tier list</h3>
+                        <p class="project-description">
+                            Création d'un site permettant de créer des tier listes et de les partager de façon ludique.
+                            Les utilisateurs peuvent également jouer aux tier listes pour comparer et évaluer leurs choix.
+                        </p>
+                        <div class="project-techs">
+                            <span class="tech">HTML</span>
+                            <span class="tech">CSS</span>
+                            <span class="tech">JavaScript</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/axelbuiron-jpg/Tier_list" class="link-btn" target="_blank" rel="noopener">Voir le code →</a>
+                            <a href="https://tier-list-rosy.vercel.app/" class="link-btn" target="_blank" rel="noopener">Démo →</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Projet 6 -->
+                <article class="project-card">
+                    <div class="project-image">
+                        <div class="project-placeholder">📝</div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Plateforme QCM en ligne</h3>
+                        <p class="project-description">
+                            Site de QCM permettant de créer, modifier et passer des questionnaires en ligne.
+                            L'utilisateur peut gérer ses quiz, ajouter des questions et suivre ses résultats en temps réel.
+                        </p>
+                        <div class="project-techs">
+                            <span class="tech">Django</span>
+                            <span class="tech">Next.js</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Veille Technologique Section -->
+    <section id="watchtower" class="section watchtower">
+        <div class="container">
+            <h2 class="section-title">📰 Veille Informatique</h2>
+            <p class="section-subtitle">
+                Rester informé des dernières tendances, c'est essentiel dans notre métier.
+                Voici mes sources et découvertes récentes.
+            </p>
+            <div class="watchtower-grid">
+                <div class="watchtower-card">
+                    <div class="watchtower-header">
+                        <span class="source-icon">📡</span>
+                        <h3>Sources que je suis</h3>
+                    </div>
+                    <ul class="watchtower-list">
+                        <li><a href="https://techcrunch.com" target="_blank" rel="noopener">TechCrunch</a></li>
+                        <li><a href="https://dev.to" target="_blank" rel="noopener">dev.to</a></li>
+                        <li><a href="https://www.reddit.com" target="_blank" rel="noopener">reddit</a></li>
+                        <li><a href="https://www.developpez.com" target="_blank" rel="noopener">Developpez.com</a></li>
+                        <li><a href="https://www.liberation.fr" target="_blank" rel="noopener">Libération</a></li>
+                        <li><a href="https://www.frandroid.com" target="_blank" rel="noopener">Frandroid</a></li>
+                    </ul>
+                </div>
+                <div class="watchtower-card">
+                    <div class="watchtower-header">
+                        <span class="source-icon">💡</span>
+                        <h3>Dernières découvertes</h3>
+                    </div>
+                    <div class="discoveries">
+                        <div class="discovery-item">
+                            <p class="discovery-title">L'UE tente de faire passer en catimini la loi Chat Control 2.0</p>
+                            <time class="discovery-date" datetime="2026-12-10">10 décembre 2026</time>
+                            <p class="discovery-desc">La proposition européenne viserait à instaurer une surveillance permanente des communications privées. <a href="https://droit.developpez.com/actu/389961/L-UE-tente-de-faire-passer-en-catimini-la-loi-Chat-Control-2-0-par-des-voies-detournees-ce-qui-instaurerait-une-infrastructure-de-surveillance-permanente-sans-garantie-de-demasquer-les-vrais-criminels" target="_blank" rel="noopener">Lire l'article →</a></p>
+                        </div>
+                        <div class="discovery-item">
+                            <p class="discovery-title">« L'IA m'a fait abandonner ma carrière »</p>
+                            <time class="discovery-date" datetime="2026-12-10">10 décembre 2026</time>
+                            <p class="discovery-desc">Un développeur front-end explique comment l'IA a supprimé le plaisir de la programmation manuelle. <a href="https://intelligence-artificielle.developpez.com/actu/389958/-L-IA-m-a-fait-abandonner-ma-carriere-rapporte-un-developpeur-front-end-qui-se-plaint-de-ce-que-cette-technologie-a-tue-le-plaisir-originel-qui-decoulait-de-la-programmation-manuelle/" target="_blank" rel="noopener">Lire l'article →</a></p>
+                        </div>
+                        <div class="discovery-item">
+                            <p class="discovery-title">Poutine souhaite créer une IA imprégnée des « valeurs traditionnelles russes »</p>
+                            <time class="discovery-date" datetime="2026-12-10">10 décembre 2026</time>
+                            <p class="discovery-desc">Un projet visant à traduire des valeurs politiques et morales en règles binaires pour un algorithme. <a href="https://intelligence-artificielle.developpez.com/actu/389953/Poutine-souhaite-creer-une-IA-impregnee-des-valeurs-traditionnelles-russes-Ce-ne-sera-pas-une-mince-affaire-compte-tenu-de-la-difficulte-a-traduire-de-tels-concepts-en-regles-binaires-pour-un-algorithme/" target="_blank" rel="noopener">Lire l'article →</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section contact">
+        <div class="container">
+            <h2 class="section-title">Me contacter</h2>
+            <p class="section-subtitle">
+                Un projet ? Une opportunité ? Envie d'échanger ?
+            </p>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span class="contact-icon">📧</span>
+                        <a href="mailto:axel.buiron@gmail.com">axel.buiron@gmail.com</a>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">💼</span>
+                        <a href="https://www.linkedin.com/in/axel-buiron-777779357/" target="_blank" rel="noopener">LinkedIn</a>
+                    </div>
+                </div>
+                <form class="contact-form" id="contact-form">
+                    <div class="form-group">
+                        <label for="name">Nom</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Envoyer</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Axel - Portfolio BTS SIO SLAM</p>
+            <p class="footer-note">Fait avec passion et beaucoup de café ☕</p>
+        </div>
+    </footer>
+
+    <!-- Easter Egg Hidden Element -->
+    <div id="easter-egg" class="easter-egg hidden">
+        <div class="easter-egg-content">
+            <span class="easter-icon">🧩</span>
+            <h3>Bien joué !</h3>
+            <p>Tu as trouvé l'énigme cachée !</p>
+            <p class="easter-message">"Le sport, c'est comme le code :<br>la clé, c'est la régularité."</p>
+            <button class="btn btn-secondary" id="close-easter">Fermer</button>
+        </div>
+    </div>
+
+    <!-- Riddle Modal (integrated, more reliable than prompt) -->
+    <div id="riddle-modal" class="riddle-modal">
+        <div class="riddle-content">
+            <h3>🧩 ÉNIGME ACTIVÉE ! 🧩</h3>
+            <p>"Je suis plus fort quand je suis partagé,
+            Je m'use si je ne suis pas pratiqué,
+            Dans le code comme dans le sport,
+            Je suis la clé de ta réussite."
+            </p>
+            <label for="riddle-answer">Tape ta réponse :</label>
+            <input type="text" id="riddle-answer" placeholder="Ta réponse...">
+            <div class="riddle-actions">
+                <button class="btn btn-secondary" id="riddle-cancel">Annuler</button>
+                <button class="btn btn-primary" id="riddle-submit">Valider</button>
+            </div>
+            <p id="riddle-feedback" class="riddle-feedback" aria-live="polite"></p>
+        </div>
+    </div>
+
+    <!-- EmailJS Library -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/index.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
