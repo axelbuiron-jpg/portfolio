@@ -142,14 +142,14 @@ function initProjectModal() {
             skills: ['C1', 'C4', 'C5', 'C6']
         },
         'tier-list': {
-            index: '05',
+            index: '06',
             summary: "Un site web permettant de créer, partager et jouer à des tier lists.",
             objective: "Offrir une interface ludique pour classer des éléments et comparer les choix des utilisateurs.",
             context: "Projet front-end réalisé en HTML, CSS et JavaScript, avec une attention particulière aux interactions, à la présentation des données et à l'expérience utilisateur.",
             skills: ['C2', 'C4', 'C5', 'C6']
         },
         qcm: {
-            index: '06',
+            index: '05',
             summary: "Une plateforme de QCM en ligne pour créer, modifier et passer des questionnaires.",
             objective: "Permettre la gestion des quiz, des questions et des résultats en temps réel.",
             context: "Projet réalisé avec Django et Next.js afin de découvrir les technologies utilisées dans l'entreprise et relier une interface moderne à une logique applicative.",
