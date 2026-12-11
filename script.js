@@ -1,515 +1,365 @@
-/**
- * PORTFOLIO BTS SIO SLAM - Axel
- * Interactions JavaScript
- * Thème : Sport & Énigmes
- */
-
-// ============================================
-// INITIALISATION
-// ============================================
-
 document.addEventListener('DOMContentLoaded', () => {
-    // Initialiser EmailJS
-    try {
-        if (window.emailjs && typeof emailjs.init === 'function') {
-            emailjs.init("YOUR_PUBLIC_KEY"); // À remplacer par ta clé EmailJS
-        } else {
-            console.warn('EmailJS non disponible — initialisation ignorée.');
-        }
-    } catch (err) {
-        console.warn('Erreur lors de l\'initialisation d\'EmailJS :', err);
-    }
-    
-    initNavbar();
-    initSmoothScroll();
-    initScrollAnimations();
+    initNavigation();
+    initScrollEffects();
+    initRevealAnimations();
+    initProjectFilters();
+    initProjectModal();
     initContactForm();
-    initEasterEgg();
-    initKonamiCode();
+    initRiddle();
 });
 
-// ============================================
-// NAVBAR MOBILE
-// ============================================
+function initNavigation() {
+    const header = document.querySelector('.site-header');
+    const toggle = document.querySelector('.nav-toggle');
+    const nav = document.querySelector('.main-nav');
+    const links = [...document.querySelectorAll('.main-nav a')];
 
-function initNavbar() {
-    const navToggle = document.querySelector('.nav-toggle');
-    const navLinks = document.querySelector('.nav-links');
-    const navItems = document.querySelectorAll('.nav-links a');
+    if (!header || !toggle || !nav) return;
 
-    // Toggle menu
-    navToggle.addEventListener('click', () => {
-        navToggle.classList.toggle('active');
-        navLinks.classList.toggle('active');
+    toggle.addEventListener('click', () => {
+        const isOpen = nav.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', String(isOpen));
+        toggle.setAttribute('aria-label', isOpen ? 'Fermer le menu' : 'Ouvrir le menu');
     });
-
-    // Fermer le menu au clic sur un lien
-    navItems.forEach(item => {
-        item.addEventListener('click', () => {
-            navToggle.classList.remove('active');
-            navLinks.classList.remove('active');
-        });
-    });
-
-    // Effet de scroll sur la navbar
-    let lastScroll = 0;
-    const navbar = document.querySelector('.navbar');
-
-    window.addEventListener('scroll', () => {
-        const currentScroll = window.pageYOffset;
-
-        if (currentScroll > 100) {
-            navbar.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.3)';
-        } else {
-            navbar.style.boxShadow = 'none';
-        }
-
-        lastScroll = currentScroll;
-    });
-}
-
-// ============================================
-// SCROLL FLUIDE
-// ============================================
-
-function initSmoothScroll() {
-    const links = document.querySelectorAll('a[href^="#"]');
 
     links.forEach(link => {
-        link.addEventListener('click', (e) => {
-            const href = link.getAttribute('href');
-
-            if (href === '#') return;
-
-            e.preventDefault();
-            const target = document.querySelector(href);
-
-            if (target) {
-                const offsetTop = target.offsetTop - 80;
-                window.scrollTo({
-                    top: offsetTop,
-                    behavior: 'smooth'
-                });
-            }
+        link.addEventListener('click', () => {
+            nav.classList.remove('open');
+            toggle.setAttribute('aria-expanded', 'false');
         });
     });
-}
 
-// ============================================
-// ANIMATIONS AU SCROLL
-// ============================================
+    window.addEventListener('scroll', () => {
+        header.classList.toggle('scrolled', window.scrollY > 24);
+    }, { passive: true });
 
-function initScrollAnimations() {
-    const observerOptions = {
-        root: null,
-        rootMargin: '-50px',
-        threshold: 0.1
-    };
+    const sections = links
+        .map(link => document.querySelector(link.getAttribute('href')))
+        .filter(Boolean);
 
-    const observer = new IntersectionObserver((entries) => {
+    const observer = new IntersectionObserver(entries => {
         entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('animate-in');
-                observer.unobserve(entry.target);
-            }
+            if (!entry.isIntersecting) return;
+            links.forEach(link => {
+                link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`);
+            });
         });
-    }, observerOptions);
+    }, { rootMargin: '-35% 0px -55%', threshold: 0 });
 
-    // Observer les éléments à animer
-    const animatedElements = document.querySelectorAll(
-        '.about-card, .skill-category, .project-card, .watchtower-card, .contact-item'
-    );
-
-    animatedElements.forEach(el => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(30px)';
-        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-        observer.observe(el);
-    });
+    sections.forEach(section => observer.observe(section));
 }
 
-// Style pour l'animation
-const style = document.createElement('style');
-style.textContent = `
-    .animate-in {
-        opacity: 1 !important;
-        transform: translateY(0) !important;
-    }
-`;
-document.head.appendChild(style);
+function initScrollEffects() {
+    const progress = document.querySelector('.scroll-progress span');
+    if (!progress) return;
 
-// ============================================
-// FORMULAIRE DE CONTACT
-// ============================================
-
-function initContactForm() {
-    const form = document.getElementById('contact-form');
-
-    if (!form) return;
-
-    form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-
-        const formData = new FormData(form);
-        const data = Object.fromEntries(formData);
-
-        // Validation simple
-        if (!data.name || !data.email || !data.message) {
-            showNotification('Veuillez remplir tous les champs', 'error');
-            return;
-        }
-
-        if (!isValidEmail(data.email)) {
-            showNotification('Veuillez entrer un email valide', 'error');
-            return;
-        }
-
-        const submitBtn = form.querySelector('button[type="submit"]');
-        const originalText = submitBtn.textContent;
-
-        submitBtn.textContent = 'Envoi en cours...';
-        submitBtn.disabled = true;
-
-        try {
-            // Envoyer l'email avec EmailJS
-            await emailjs.send(
-                "SERVICE_ID",        // À remplacer par ton Service ID EmailJS
-                "TEMPLATE_ID",       // À remplacer par ton Template ID EmailJS
-                {
-                    from_name: data.name,
-                    from_email: data.email,
-                    message: data.message,
-                    to_email: "axel.buiron@gmail.com"
-                }
-            );
-
-            showNotification('Message envoyé avec succès ! 🎉', 'success');
-            form.reset();
-        } catch (error) {
-            console.error('Erreur EmailJS:', error);
-            showNotification('Erreur lors de l\'envoi. Veuillez réessayer.', 'error');
-        }
-
-        submitBtn.textContent = originalText;
-        submitBtn.disabled = false;
-    });
+    window.addEventListener('scroll', () => {
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = scrollable > 0 ? window.scrollY / scrollable : 0;
+        progress.style.width = `${Math.min(100, ratio * 100)}%`;
+    }, { passive: true });
 }
 
-function isValidEmail(email) {
-    const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return re.test(email);
-}
+function initRevealAnimations() {
+    const elements = document.querySelectorAll('.reveal');
+    if (!elements.length) return;
 
-// ============================================
-// NOTIFICATIONS
-// ============================================
-
-function showNotification(message, type = 'info') {
-    // Supprimer les anciennes notifications
-    const existing = document.querySelector('.notification');
-    if (existing) existing.remove();
-
-    const notification = document.createElement('div');
-    notification.className = `notification notification-${type}`;
-    notification.textContent = message;
-
-    const styles = `
-        position: fixed;
-        bottom: 2rem;
-        right: 2rem;
-        padding: 1rem 1.5rem;
-        border-radius: 0.5rem;
-        font-weight: 500;
-        z-index: 3000;
-        animation: slideIn 0.3s ease;
-        box-shadow: 0 4px 20px rgba(0,0,0,0.3);
-    `;
-
-    const colors = {
-        success: 'background: #10b981; color: white;',
-        error: 'background: #ef4444; color: white;',
-        info: 'background: #2563eb; color: white;'
-    };
-
-    notification.style.cssText = styles + colors[type];
-
-    document.body.appendChild(notification);
-
-    // Animation keyframes
-    if (!document.getElementById('notification-styles')) {
-        const animStyles = document.createElement('style');
-        animStyles.id = 'notification-styles';
-        animStyles.textContent = `
-            @keyframes slideIn {
-                from {
-                    transform: translateX(100%);
-                    opacity: 0;
-                }
-                to {
-                    transform: translateX(0);
-                    opacity: 1;
-                }
-            }
-            @keyframes slideOut {
-                from {
-                    transform: translateX(0);
-                    opacity: 1;
-                }
-                to {
-                    transform: translateX(100%);
-                    opacity: 0;
-                }
-            }
-        `;
-        document.head.appendChild(animStyles);
-    }
-
-    // Disparaître après 3 secondes
-    setTimeout(() => {
-        notification.style.animation = 'slideOut 0.3s ease forwards';
-        setTimeout(() => notification.remove(), 300);
-    }, 3000);
-}
-
-// ============================================
-// EASTER EGG - ÉNIGME CACHÉE
-// ============================================
-
-function initEasterEgg() {
-    const easterEgg = document.getElementById('easter-egg');
-    const closeBtn = document.getElementById('close-easter');
-
-    if (!easterEgg || !closeBtn) return;
-
-    closeBtn.addEventListener('click', () => {
-        easterEgg.classList.remove('active');
-    });
-
-    // Fermer en cliquant dehors
-    easterEgg.addEventListener('click', (e) => {
-        if (e.target === easterEgg) {
-            easterEgg.classList.remove('active');
-        }
-    });
-
-    // ========================================
-    // MÉCANIQUE DE L'ÉNIGME
-    // ========================================
-    // L'énigme se déclenche en cliquant 5 fois rapides
-    // sur le titre "Axel" dans le hero, puis en tapant "SPORT"
-
-    let clickCount = 0;
-    let clickTimer = null;
-    const heroTitle = document.querySelector('.hero-title');
-
-    if (heroTitle) {
-        heroTitle.style.cursor = 'pointer';
-        heroTitle.title = '???';
-
-        heroTitle.addEventListener('click', () => {
-            clickCount++;
-
-            // Reset après 2 secondes sans clic
-            if (clickTimer) clearTimeout(clickTimer);
-            clickTimer = setTimeout(() => {
-                clickCount = 0;
-            }, 2000);
-
-            // Après 5 clics rapides
-            if (clickCount === 5) {
-                clickCount = 0;
-                triggerRiddle();
-            }
-        });
-    }
-
-    // Indice dans la console pour les curieux
-    console.log(
-        '%c🧩 Tu aimes les énigmes ? ' +
-        'Clique 5 fois rapidement sur mon nom en haut de page...',
-        'background: #2563eb; color: white; padding: 1rem; border-radius: 0.5rem; font-size: 14px;'
-    );
-}
-
-function triggerRiddle() {
-    // Utiliser la modal intégrée pour éviter le blocage des `prompt()`
-    const modal = document.getElementById('riddle-modal');
-    const input = document.getElementById('riddle-answer');
-    const submitBtn = document.getElementById('riddle-submit');
-    const cancelBtn = document.getElementById('riddle-cancel');
-    const feedback = document.getElementById('riddle-feedback');
-
-    if (!modal || !input || !submitBtn || !cancelBtn) {
-        // Fallback: use prompt if modal not found
-        const fallback = prompt('ÉNIGME : Qui suis-je ?');
-        if (!fallback) return;
-        const normalized = fallback.toLowerCase().trim();
-        const answers = ['la pratique', 'pratique', "l'entraînement", 'entrainement', 'entraînement', 'discipline', 'la discipline', 'régularité', 'la régularité'];
-        if (answers.some(a => normalized.includes(a))) showEasterEgg();
+    if (!('IntersectionObserver' in window)) {
+        elements.forEach(element => element.classList.add('visible'));
         return;
     }
 
-    const validAnswers = ['la pratique', 'pratique', "l'entraînement", 'entrainement', 'entraînement', 'discipline', 'la discipline', 'régularité', 'la régularité'];
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px' });
+
+    elements.forEach(element => observer.observe(element));
+}
+
+function initProjectFilters() {
+    const buttons = [...document.querySelectorAll('.filter-button')];
+    const cards = [...document.querySelectorAll('.project-card')];
+    if (!buttons.length || !cards.length) return;
+
+    buttons.forEach(button => {
+        button.addEventListener('click', () => {
+            const filter = button.dataset.filter;
+            buttons.forEach(item => item.classList.toggle('active', item === button));
+            cards.forEach(card => {
+                card.classList.toggle('hidden', filter !== 'all' && card.dataset.category !== filter);
+            });
+        });
+    });
+}
+
+function initProjectModal() {
+    const modal = document.getElementById('project-modal');
+    const closeButton = modal?.querySelector('.project-modal-close');
+    if (!modal || !closeButton) return;
+
+    const projectDetails = {
+        escape: {
+            index: '01',
+            summary: "Une application web ludique qui transforme une histoire d'escape game en expérience interactive.",
+            objective: "Permettre aux joueurs de manipuler des cartes, résoudre des énigmes et débloquer des indices pour avancer.",
+            context: "Projet réalisé en cours de formation avec HTML, CSS et JavaScript. L'accent est mis sur la logique de jeu, les interactions utilisateur et la progression narrative.",
+            skills: ['C4', 'C6'],
+            gallery: [
+                {
+                    src: 'Escape Game - Jeu.png',
+                    alt: "Interface de jeu de l'application escape game"
+                },
+                {
+                    src: 'Escape Game - Salle.png',
+                    alt: "Salle de l'escape game avec les trois portes"
+                }
+            ]
+        },
+        calculatrice: {
+            index: '02',
+            summary: "Une calculatrice de bureau développée pour découvrir la programmation en C#.",
+            objective: "Réaliser une interface claire permettant d'effectuer les opérations mathématiques de base.",
+            context: "Projet d'apprentissage construit avec C# et Windows Forms. Il met en pratique la logique de programmation, les événements et la programmation orientée objet.",
+            skills: ['C2', 'C4', 'C6']
+        },
+        colhoot: {
+            index: '03',
+            summary: "Une application de quiz inspirée de Kahoot pour créer et lancer des parties interactives.",
+            objective: "Permettre à un animateur de proposer des questions et aux joueurs de répondre tout en suivant les scores.",
+            context: "Application C# avec Windows Forms qui met en œuvre la gestion des quiz, des réponses, des participants et des résultats.",
+            skills: ['C2', 'C4', 'C6']
+        },
+        gsb: {
+            index: '04',
+            summary: "Un gestionnaire d'ordonnances destiné à organiser les prescriptions et les suivis de patients.",
+            objective: "Centraliser les informations médicales utiles et faciliter la gestion des ordonnances.",
+            context: "Application C# avec Windows Forms réalisée autour de données médicales, d'interfaces simples et d'une gestion structurée des informations.",
+            skills: ['C1', 'C4', 'C5', 'C6']
+        },
+        'tier-list': {
+            index: '05',
+            summary: "Un site web permettant de créer, partager et jouer à des tier lists.",
+            objective: "Offrir une interface ludique pour classer des éléments et comparer les choix des utilisateurs.",
+            context: "Projet front-end réalisé en HTML, CSS et JavaScript, avec une attention particulière aux interactions, à la présentation des données et à l'expérience utilisateur.",
+            skills: ['C2', 'C4', 'C5', 'C6']
+        },
+        qcm: {
+            index: '06',
+            summary: "Une plateforme de QCM en ligne pour créer, modifier et passer des questionnaires.",
+            objective: "Permettre la gestion des quiz, des questions et des résultats en temps réel.",
+            context: "Projet réalisé avec Django et Next.js afin de découvrir les technologies utilisées dans l'entreprise et relier une interface moderne à une logique applicative.",
+            skills: ['C2', 'C3', 'C4']
+        },
+        applifrais: {
+            index: '07',
+            summary: "Une application web de gestion des notes de frais pour les visiteurs médicaux et les comptables.",
+            objective: "Permettre aux visiteurs de créer et suivre leurs notes de frais, puis aux comptables de consulter et traiter les fiches.",
+            context: "Projet web réalisé avec des interfaces distinctes selon les rôles. Les visiteurs peuvent saisir leurs frais, tandis que les comptables disposent d'une vue globale pour suivre les états, les montants et les fiches.",
+            skills: ['C1', 'C2', 'C4', 'C5', 'C6'],
+            gallery: [
+                {
+                    src: 'GSB AppliFrais - Comptable.png',
+                    alt: "Vue comptable de GSB AppliFrais avec toutes les fiches"
+                },
+                {
+                    src: 'GSB AppliFrais - Visiteur.png',
+                    alt: "Vue visiteur de GSB AppliFrais avec les notes de frais"
+                }
+            ]
+        }
+    };
+
+    const skillNames = {
+        C1: 'Gérer le patrimoine informatique',
+        C2: "Répondre aux incidents et aux demandes d'assistance et d'évolution",
+        C3: "Développer la présence en ligne de l'organisation",
+        C4: 'Travailler en mode projet',
+        C5: 'Mettre à disposition des utilisateurs un service informatique',
+        C6: 'Organiser son développement professionnel'
+    };
+
+    let previousFocus = null;
+
+    function openModal(card) {
+        const details = projectDetails[card.dataset.projectId];
+        if (!details) return;
+
+        previousFocus = document.activeElement;
+        document.getElementById('project-modal-index').textContent = `PROJET / ${details.index}`;
+        document.getElementById('project-modal-title').textContent =
+            card.querySelector('h3').innerText.replace(/\s+/g, ' ').trim();
+        document.getElementById('project-modal-summary').textContent = details.summary;
+        document.getElementById('project-modal-objective').textContent = details.objective;
+        document.getElementById('project-modal-context').textContent = details.context;
+
+        const gallery = document.getElementById('project-modal-gallery');
+        const galleryImages = document.getElementById('project-modal-gallery-images');
+        galleryImages.replaceChildren();
+        (details.gallery || []).forEach(imageData => {
+            const image = document.createElement('img');
+            image.src = imageData.src;
+            image.alt = imageData.alt;
+            image.loading = 'lazy';
+            galleryImages.appendChild(image);
+        });
+        gallery.hidden = !details.gallery?.length;
+
+        const techContainer = document.getElementById('project-modal-techs');
+        techContainer.replaceChildren();
+        card.querySelector('.project-overline').textContent.split('·').forEach(item => {
+            const tech = document.createElement('span');
+            tech.className = 'modal-tech';
+            tech.textContent = item.trim();
+            techContainer.appendChild(tech);
+        });
+
+        const skillsContainer = document.getElementById('project-modal-skills');
+        skillsContainer.replaceChildren();
+        details.skills.forEach(code => {
+            const skill = document.createElement('div');
+            skill.className = 'modal-skill';
+            const codeElement = document.createElement('strong');
+            codeElement.textContent = code;
+            const nameElement = document.createElement('span');
+            nameElement.textContent = skillNames[code];
+            skill.append(codeElement, nameElement);
+            skillsContainer.appendChild(skill);
+        });
+
+        const linksContainer = document.getElementById('project-modal-links');
+        linksContainer.replaceChildren();
+        const links = {
+            escape: [
+                ['Voir le code', 'https://github.com/axelbuiron-jpg/Unlock'],
+                ['Voir la démo', 'https://unlock-umber.vercel.app/']
+            ],
+            calculatrice: [
+                ['Voir le code', 'https://github.com/axelbuiron-jpg/Calculatrice']
+            ],
+            colhoot: [
+                ['Voir le code', 'https://github.com/axelbuiron-jpg/Colhoot']
+            ],
+            gsb: [
+                ['Voir le code', 'https://github.com/axelbuiron-jpg/GSB']
+            ],
+            'tier-list': [
+                ['Voir le code', 'https://github.com/axelbuiron-jpg/Tier_list'],
+                ['Voir la démo', 'https://tier-list-rosy.vercel.app/']
+            ],
+            qcm: [],
+            applifrais: [
+                ['Voir la démo', 'https://gsb-applifrais.vercel.app/login']
+            ]
+        };
+
+        links[card.dataset.projectId].forEach(([label, href]) => {
+            const link = document.createElement('a');
+            link.href = href;
+            link.target = '_blank';
+            link.rel = 'noopener';
+            link.innerHTML = `${label} <span>↗</span>`;
+            linksContainer.appendChild(link);
+        });
+        linksContainer.hidden = linksContainer.children.length === 0;
+
+        modal.showModal();
+        document.body.classList.add('modal-open');
+    }
+
+    document.querySelectorAll('.project-card').forEach(card => {
+        card.addEventListener('click', () => openModal(card));
+        card.addEventListener('keydown', event => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                openModal(card);
+            }
+        });
+    });
+
+    closeButton.addEventListener('click', () => modal.close());
+    modal.addEventListener('click', event => {
+        if (event.target === modal) modal.close();
+    });
+    modal.addEventListener('close', () => {
+        document.body.classList.remove('modal-open');
+        previousFocus?.focus();
+    });
+}
+
+function initContactForm() {
+    const form = document.getElementById('contact-form');
+    if (!form) return;
+
+    form.addEventListener('submit', event => {
+        event.preventDefault();
+        const data = new FormData(form);
+        const name = String(data.get('name')).trim();
+        const email = String(data.get('email')).trim();
+        const message = String(data.get('message')).trim();
+
+        if (!name || !email || !message) return;
+
+        const subject = encodeURIComponent(`Portfolio — message de ${name}`);
+        const body = encodeURIComponent(`Nom : ${name}\nE-mail : ${email}\n\n${message}`);
+        window.location.href = `mailto:axel.buiron@gmail.com?subject=${subject}&body=${body}`;
+    });
+}
+
+function initRiddle() {
+    const title = document.querySelector('.hero-title');
+    const modal = document.getElementById('riddle-modal');
+    const input = document.getElementById('riddle-answer');
+    const submit = document.getElementById('riddle-submit');
+    const close = document.getElementById('riddle-close');
+    const feedback = document.getElementById('riddle-feedback');
+    if (!title || !modal || !input || !submit || !close || !feedback) return;
+
+    let clicks = 0;
+    let timer;
+
+    title.style.cursor = 'pointer';
+    title.addEventListener('click', () => {
+        clicks++;
+        clearTimeout(timer);
+        timer = setTimeout(() => { clicks = 0; }, 1800);
+        if (clicks === 5) {
+            clicks = 0;
+            modal.classList.add('active');
+            modal.setAttribute('aria-hidden', 'false');
+            setTimeout(() => input.focus(), 100);
+        }
+    });
 
     function closeModal() {
         modal.classList.remove('active');
+        modal.setAttribute('aria-hidden', 'true');
         feedback.textContent = '';
         input.value = '';
     }
 
     function checkAnswer() {
-        const val = input.value.toLowerCase().trim();
-        if (!val) {
-            feedback.textContent = 'Tape une réponse pour continuer.';
-            return;
-        }
-
-        if (validAnswers.some(a => val.includes(a))) {
-            closeModal();
-            showEasterEgg();
+        const answer = input.value.toLowerCase().trim();
+        const valid = ['pratique', "l'entraînement", 'entrainement', 'discipline', 'régularité', 'regularite'];
+        if (valid.some(word => answer.includes(word))) {
+            feedback.textContent = 'Bravo — la pratique est la clé.';
+            setTimeout(closeModal, 900);
         } else {
-            feedback.textContent = '❌ Pas tout à fait. Indice : Quel est la différence entre un bon et un très bon codeur ?';
+            feedback.textContent = 'Pas tout à fait. Pense à ce qui rend un codeur meilleur.';
         }
     }
 
-    // Ouvrir la modal
-    modal.classList.add('active');
-    setTimeout(() => input.focus(), 100);
-
-    // Handlers
-    submitBtn.onclick = checkAnswer;
-    cancelBtn.onclick = () => closeModal();
-    input.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') checkAnswer();
-        if (e.key === 'Escape') closeModal();
+    submit.addEventListener('click', checkAnswer);
+    close.addEventListener('click', closeModal);
+    input.addEventListener('keydown', event => {
+        if (event.key === 'Enter') checkAnswer();
+        if (event.key === 'Escape') closeModal();
+    });
+    modal.addEventListener('click', event => {
+        if (event.target === modal) closeModal();
     });
 }
-
-function showEasterEgg() {
-    const easterEgg = document.getElementById('easter-egg');
-    if (easterEgg) {
-        easterEgg.classList.add('active');
-
-        // Petit effet de confetti
-        createConfetti();
-    }
-}
-
-function createConfetti() {
-    const colors = ['#2563eb', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6'];
-
-    for (let i = 0; i < 50; i++) {
-        setTimeout(() => {
-            const confetti = document.createElement('div');
-            confetti.style.cssText = `
-                position: fixed;
-                width: 10px;
-                height: 10px;
-                background: ${colors[Math.floor(Math.random() * colors.length)]};
-                left: ${Math.random() * 100}%;
-                top: -10px;
-                z-index: 2001;
-                border-radius: ${Math.random() > 0.5 ? '50%' : '0'};
-                animation: fall ${2 + Math.random() * 2}s linear forwards;
-            `;
-            document.body.appendChild(confetti);
-
-            setTimeout(() => confetti.remove(), 4000);
-        }, i * 50);
-    }
-
-    // Ajouter l'animation si elle n'existe pas
-    if (!document.getElementById('confetti-styles')) {
-        const style = document.createElement('style');
-        style.id = 'confetti-styles';
-        style.textContent = `
-            @keyframes fall {
-                to {
-                    transform: translateY(100vh) rotate(720deg);
-                    opacity: 0;
-                }
-            }
-        `;
-        document.head.appendChild(style);
-    }
-}
-
-// ============================================
-// KONAMI CODE (Easter Egg supplémentaire)
-// ============================================
-
-function initKonamiCode() {
-    const konamiCode = [
-        'ArrowUp', 'ArrowUp',
-        'ArrowDown', 'ArrowDown',
-        'ArrowLeft', 'ArrowRight',
-        'ArrowLeft', 'ArrowRight',
-        'b', 'a'
-    ];
-
-    let currentPosition = 0;
-    let konamiInput = [];
-
-    document.addEventListener('keydown', (e) => {
-        konamiInput.push(e.key);
-        konamiInput = konamiInput.slice(-konamiCode.length);
-
-        if (konamiInput.join('') === konamiCode.join('')) {
-            currentPosition++;
-            if (currentPosition === 1) {
-                // Bonus pour avoir trouvé le Konami Code
-                setTimeout(() => {
-                    alert('🎮 KONAMI CODE ACTIVÉ ! 🎮\n\nTu es un vrai gamer !\n\n+10 points de karma pour toi.');
-                    createConfetti();
-                }, 100);
-            }
-        }
-    });
-
-    // Indice console
-    console.log(
-        '%c🎮 Les gamers sauront reconnaître ce code...',
-        'background: #10b981; color: white; padding: 0.5rem; border-radius: 0.5rem; font-size: 12px;'
-    );
-}
-
-// ============================================
-// COMPTEUR DE VISITES (Optionnel)
-// ============================================
-
-function trackVisit() {
-    // Simple compteur local
-    let visits = localStorage.getItem('portfolio_visits') || 0;
-    visits++;
-    localStorage.setItem('portfolio_visits', visits);
-
-    console.log(
-        `%c👀 Visite n°${visits} sur ce portfolio !`,
-        'background: #f59e0b; color: white; padding: 0.5rem; border-radius: 0.5rem; font-size: 12px;'
-    );
-}
-
-// Décommenter pour activer
-// trackVisit();
-
-
-function typingEffect() {
-    const title = document.querySelector('.hero-title');
-    if (!title) return;
-
-    const originalText = title.textContent;
-    title.textContent = '';
-
-    let i = 0;
-    const typeInterval = setInterval(() => {
-        if (i < originalText.length) {
-            title.textContent += originalText[i];
-            i++;
-        } else {
-            clearInterval(typeInterval);
-        }
-    }, 150);
-}
-
-// Décommenter pour activer (attention, peut être agaçant)
-// typingEffect();

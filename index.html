@@ -3,385 +3,515 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio - BTS SIO SLAM</title>
-    <link rel="stylesheet" href="style.css">
-    <!-- Google Fonts -->
+    <meta name="description" content="Portfolio d'Axel Buiron, étudiant BTS SIO SLAM — développement, projets, compétences et veille informatique.">
+    <title>Axel Buiron — Développeur SLAM</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Archivo:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-brand">
-            <a href="#home">
-                <span class="logo">&lt;Axel BUIRON/&gt;</span>
-            </a>
-        </div>
-        <ul class="nav-links">
-            <li><a href="#about">À propos</a></li>
-            <li><a href="#skills">Compétences</a></li>
-            <li><a href="#projects">Projets</a></li>
-            <li><a href="#watchtower">Veille</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-        <button class="nav-toggle" aria-label="Menu">
-            <span></span>
-            <span></span>
-            <span></span>
+    <div class="page-noise" aria-hidden="true"></div>
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+    <header class="site-header">
+        <a href="#home" class="brand" aria-label="Retour à l'accueil">
+            <span class="brand-mark">AB</span>
+            <span class="brand-name">AXEL BUIRON<span class="brand-dot">.</span></span>
+        </a>
+        <nav class="main-nav" aria-label="Navigation principale">
+            <a href="#about">À propos</a>
+            <a href="#skills">Compétences</a>
+            <a href="#projects">Projets</a>
+            <a href="#watchtower">Veille</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        <a href="mailto:axel.buiron@gmail.com" class="header-cta">Disponible <span></span></a>
+        <button type="button" class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+            <span></span><span></span>
         </button>
-    </nav>
+    </header>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <div class="hero-text">
-                <h1 class="hero-title" title="???">Axel</h1>
-                <p class="hero-subtitle">Étudiant en <span class="highlight">BTS SIO option SLAM</span></p>
-                <p class="hero-description">
-                    Développeur passionné par la création d'applications innovantes.
-                    <br>Quand je ne code pas, tu me trouveras en train de faire du sport ou de résoudre des énigmes.
+    <main>
+        <section id="home" class="hero section-shell">
+            <div class="hero-grid" aria-hidden="true"></div>
+            <div class="hero-orbit orbit-one" aria-hidden="true"></div>
+            <div class="hero-orbit orbit-two" aria-hidden="true"></div>
+
+            <div class="hero-content reveal">
+                <div class="hero-eyebrow"><span>01</span> Portfolio / 2026</div>
+                <h1 class="hero-title">
+                    <span>AXEL</span>
+                    <span class="outline-text">BUIRON</span>
+                </h1>
+                <p class="hero-role">Étudiant BTS SIO <strong>option SLAM</strong></p>
+                <p class="hero-intro">
+                    Je transforme des idées en applications utiles, avec la même énergie que celle que je mets dans le sport.
                 </p>
-                <div class="hero-buttons">
-                    <a href="#projects" class="btn btn-primary">Voir mes projets</a>
-                    <a href="#contact" class="btn btn-secondary">Me contacter</a>
+                <div class="hero-actions">
+                    <a href="#projects" class="button button-primary">Voir les projets <span>↘</span></a>
+                    <a href="#about" class="text-link">Découvrir mon profil <span>↓</span></a>
                 </div>
             </div>
-            <div class="hero-visual">
-                <div class="avatar-container">
-                    <div class="avatar-placeholder">
-                        <span class="avatar-icon">🏃</span>
-                        <p class="avatar-text">Sport & Code</p>
+
+            <aside class="hero-console reveal" aria-label="Profil rapide">
+                <div class="console-top">
+                    <span class="console-dot red"></span>
+                    <span class="console-dot yellow"></span>
+                    <span class="console-dot green"></span>
+                    <span class="console-label">axel.profile</span>
+                </div>
+                <div class="console-body">
+                    <p><span class="code-purple">const</span> <span class="code-blue">axel</span> = {</p>
+                    <p>&nbsp;&nbsp;status: <span class="code-green">'en apprentissage'</span>,</p>
+                    <p>&nbsp;&nbsp;mission: <span class="code-green">'créer des solutions'</span>,</p>
+                    <p>&nbsp;&nbsp;fuel: [<span class="code-green">'code'</span>, <span class="code-green">'sport'</span>, <span class="code-green">'énigmes'</span>],</p>
+                    <p>&nbsp;&nbsp;future: <span class="code-green">'professeur de NSI'</span></p>
+                    <p>};</p>
+                    <span class="console-cursor" aria-hidden="true"></span>
+                </div>
+                <div class="console-footer">
+                    <span>LOCAL</span>
+                    <span>LYON / FR</span>
+                    <span>2026</span>
+                </div>
+            </aside>
+
+            <div class="hero-index" aria-hidden="true">
+                <span>01</span>
+                <span>CODE</span>
+                <span>SPORT</span>
+                <span>ÉNIGMES</span>
+            </div>
+        </section>
+
+        <div class="ticker" aria-label="Domaines">
+            <div class="ticker-track">
+                <span>Développement web</span><i>✦</i>
+                <span>Applications C#</span><i>✦</i>
+                <span>Solutions métier</span><i>✦</i>
+                <span>Mode projet</span><i>✦</i>
+                <span>Veille informatique</span><i>✦</i>
+                <span>Développement web</span><i>✦</i>
+                <span>Applications C#</span><i>✦</i>
+                <span>Solutions métier</span><i>✦</i>
+            </div>
+        </div>
+
+        <section id="about" class="about section-shell">
+            <div class="section-heading reveal">
+                <div>
+                    <span class="section-number">02 / PROFIL</span>
+                    <h2>Coder, progresser,<br><em>ne jamais stagner.</em></h2>
+                </div>
+                <p>
+                    Étudiant en BTS SIO option SLAM, je construis des applications concrètes tout en développant une méthode de travail exigeante.
+                </p>
+            </div>
+
+            <div class="about-bento">
+                <article class="about-card about-main reveal">
+                    <span class="card-index">01</span>
+                    <div>
+                        <span class="card-kicker">MON PARCOURS</span>
+                        <h3>Du problème<br>à la solution.</h3>
+                    </div>
+                    <p>
+                        BTS Services Informatiques aux Organisations, option SLAM. J’aime comprendre la logique d’un besoin puis créer une réponse claire, robuste et utile.
+                    </p>
+                </article>
+
+                <article class="about-card about-sport reveal">
+                    <span class="card-index">02</span>
+                    <div class="sport-graphic" aria-hidden="true">
+                        <span></span><span></span><span></span><span></span>
+                    </div>
+                    <div>
+                        <span class="card-kicker">DISCIPLINE</span>
+                        <h3>Sport & code</h3>
+                    </div>
+                    <p>La régularité, la progression et le dépassement de soi guident aussi ma façon de programmer.</p>
+                </article>
+
+                <article class="about-card about-puzzle reveal">
+                    <span class="card-index">03</span>
+                    <div class="puzzle-symbol" aria-hidden="true">
+                        <span></span><span></span><span></span><span></span>
+                    </div>
+                    <div>
+                        <span class="card-kicker">LOGIQUE</span>
+                        <h3>Énigmes</h3>
+                    </div>
+                    <p>Décomposer, tester, corriger : résoudre des problèmes complexes est ce qui me motive le plus.</p>
+                </article>
+
+                <article class="about-card about-future reveal">
+                    <span class="card-index">04</span>
+                    <span class="card-kicker">PROCHAINE ÉTAPE</span>
+                    <h3>Partager<br>la passion.</h3>
+                    <p>Mon objectif est de devenir professeur de NSI pour transmettre le goût de la logique et du développement.</p>
+                    <span class="future-arrow">↗</span>
+                </article>
+            </div>
+        </section>
+
+        <section id="skills" class="skills section-shell">
+            <div class="section-heading reveal">
+                <div>
+                    <span class="section-number">03 / COMPÉTENCES E5</span>
+                    <h2>Six compétences.<br><em>Une méthode.</em></h2>
+                </div>
+                <p>
+                    Les compétences sont reprises du tableau de synthèse E5. C1 à C6 correspondent aux six colonnes du document officiel.
+                </p>
+            </div>
+
+            <div class="competence-grid">
+                <article class="competence-card reveal">
+                    <span class="competence-code">C1</span>
+                    <div>
+                        <h3>Gérer le patrimoine informatique</h3>
+                        <p>Recenser, identifier et exploiter les ressources numériques.</p>
+                    </div>
+                    <span class="competence-status not-used">Non mobilisée dans les projets actuels</span>
+                </article>
+                <article class="competence-card reveal">
+                    <span class="competence-code">C2</span>
+                    <div>
+                        <h3>Répondre aux incidents et demandes</h3>
+                        <p>Collecter, suivre et traiter les demandes d’assistance ou d’évolution.</p>
+                    </div>
+                    <span class="competence-status">Mobilisée</span>
+                </article>
+                <article class="competence-card reveal">
+                    <span class="competence-code">C3</span>
+                    <div>
+                        <h3>Développer la présence en ligne</h3>
+                        <p>Valoriser l’organisation et faire évoluer ses services numériques.</p>
+                    </div>
+                    <span class="competence-status">Mobilisée</span>
+                </article>
+                <article class="competence-card reveal">
+                    <span class="competence-code">C4</span>
+                    <div>
+                        <h3>Travailler en mode projet</h3>
+                        <p>Analyser, planifier et suivre les activités d’un projet.</p>
+                    </div>
+                    <span class="competence-status">Mobilisée</span>
+                </article>
+                <article class="competence-card reveal">
+                    <span class="competence-code">C5</span>
+                    <div>
+                        <h3>Mettre à disposition un service</h3>
+                        <p>Tester, déployer et accompagner les utilisateurs.</p>
+                    </div>
+                    <span class="competence-status">Mobilisée</span>
+                </article>
+                <article class="competence-card reveal">
+                    <span class="competence-code">C6</span>
+                    <div>
+                        <h3>Organiser son développement professionnel</h3>
+                        <p>Développer ses outils, sa veille et son identité professionnelle.</p>
+                    </div>
+                    <span class="competence-status">Mobilisée</span>
+                </article>
+            </div>
+
+            <div class="e5-panel reveal">
+                <div class="e5-copy">
+                    <span class="section-number">TABLEAU DE SYNTHÈSE / E5</span>
+                    <h3>Les preuves<br>de mon parcours.</h3>
+                    <p>Consultez le document officiel qui relie chaque réalisation professionnelle aux compétences mobilisées.</p>
+                    <div class="e5-actions">
+                        <a href="E5 - Tableau de synthèse.pdf" target="_blank" rel="noopener" class="button button-primary">Ouvrir le PDF <span>↗</span></a>
+                        <a href="E5 - Tableau de synthèse.pdf" download class="text-link">Télécharger <span>↓</span></a>
                     </div>
                 </div>
-            </div>
-        </div>
-        <div class="scroll-indicator">
-            <span>Découvrir</span>
-            <div class="scroll-arrow">↓</div>
-        </div>
-    </section>
-
-    <!-- À propos Section -->
-    <section id="about" class="section about">
-        <div class="container">
-            <h2 class="section-title">À propos de moi</h2>
-            <div class="about-content">
-                <div class="about-card">
-                    <div class="card-icon">🎓</div>
-                    <h3>Formation</h3>
-                    <p>BTS Services Informatiques aux Organisations</p>
-                    <p class="detail">Option SLAM - Solutions Logicielles et Applications Métier</p>
-                </div>
-                <div class="about-card">
-                    <div class="card-icon">💻</div>
-                    <h3>Développement</h3>
-                    <p>Passionné par le code propre et les solutions élégantes</p>
-                    <p class="detail">Toujours en veille sur les nouvelles technos</p>
-                </div>
-                <div class="about-card">
-                    <div class="card-icon">🏆</div>
-                    <h3>Sport</h3>
-                    <p>Le dépassement de soi, la discipline, la persévérance</p>
-                    <p class="detail">Des valeurs que j'applique au quotidien</p>
-                </div>
-                <div class="about-card">
-                    <div class="card-icon">🧩</div>
-                    <h3>Énigmes</h3>
-                    <p>Résoudre des problèmes complexes est mon kiff</p>
-                    <p class="detail">Esprit logique et analytique</p>
-                </div>
-                <div class="about-card">
-                    <div class="card-icon">🎓</div>
-                    <h3>Avenir</h3>
-                    <p>Je souhaite poursuivre mon parcours vers l'enseignement.</p>
-                    <p class="detail">Mon objectif est de devenir professeur de NSI pour partager ma passion du code.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Compétences / Aperçu PDF Section -->
-    <section id="skills" class="section skills">
-        <div class="container">
-            <h2 class="section-title">Aperçu PDF</h2>
-            <p class="section-subtitle">Visualise rapidement le document PDF ci-dessous. Si le PDF n'apparaît pas, ouvre-le dans une nouvelle fenêtre.</p>
-            <div class="pdf-preview">
-                <div class="pdf-frame">
-                    <object data="E5 - Tableau de synthèse.pdf" type="application/pdf" width="100%" height="100%">
-                        <p>Votre navigateur ne peut pas afficher le PDF. <a href="E5 - Tableau de synthèse.pdf" target="_blank" rel="noopener">Télécharger le PDF</a>.</p>
+                <div class="e5-preview">
+                    <object data="E5 - Tableau de synthèse.pdf" type="application/pdf" title="Tableau de synthèse E5">
+                        <a href="E5 - Tableau de synthèse.pdf" target="_blank" rel="noopener">Ouvrir le tableau E5</a>
                     </object>
-                </div>
-                <div class="pdf-actions">
-                    <a href="E5 - Tableau de synthèse.pdf" class="btn btn-secondary" target="_blank" rel="noopener">Ouvrir le PDF</a>
-                    <a href="E5 - Tableau de synthèse.pdf" class="btn btn-primary" target="_blank" rel="noopener">Télécharger le PDF</a>
+                    <div class="e5-preview-label">E5 / SESSION 2026</div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Projets Section -->
-    <section id="projects" class="section projects">
-        <div class="container">
-            <h2 class="section-title">Mes Projets</h2>
-            <div class="projects-grid">
-                <!-- Projet 1 -->
-                <article class="project-card">
-                    <div class="project-image">
-                        <img src="Escape Game.png" alt="Application d'escape game" />
+        <section id="projects" class="projects section-shell">
+            <div class="section-heading reveal">
+                <div>
+                    <span class="section-number">04 / RÉALISATIONS</span>
+                    <h2>Des projets<br><em>qui parlent.</em></h2>
+                </div>
+                <p>
+                    Six réalisations mêlant développement web, applications C#, logique métier et expérience utilisateur.
+                </p>
+            </div>
+
+            <div class="project-filter reveal" role="group" aria-label="Filtrer les projets">
+                <button type="button" class="filter-button active" data-filter="all">Tous <span>07</span></button>
+                <button type="button" class="filter-button" data-filter="web">Web <span>04</span></button>
+                <button type="button" class="filter-button" data-filter="csharp">C# <span>03</span></button>
+            </div>
+
+            <div class="project-grid">
+                <article class="project-card project-featured reveal" data-project-id="escape" data-category="web" tabindex="0">
+                    <div class="project-visual">
+                        <img src="Escape Game.png" alt="Aperçu de l'application Escape Game">
+                        <span class="project-number">01</span>
+                        <span class="project-type">WEB / INTERACTIF</span>
                     </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Application d'escape game</h3>
-                        <p class="project-description">
-                            Application ludique qui permet de jouer à un escape game avec des cartes interactives.
-                            Les joueurs résolvent des énigmes, débloquent des indices et avancent dans l'histoire en manipulant les cartes.
-                        </p>
-                        <div class="project-techs">
-                            <span class="tech">HTML</span>
-                            <span class="tech">CSS</span>
-                            <span class="tech">JavaScript</span>
+                    <div class="project-card-body">
+                        <div>
+                            <p class="project-overline">HTML · CSS · JavaScript</p>
+                            <h3>Application<br>d’escape game</h3>
                         </div>
-                        <div class="project-links">
-                            <a href="https://github.com/axelbuiron-jpg/Unlock" class="link-btn" target="_blank" rel="noopener">Voir le code →</a>
-                            <a href="https://unlock-umber.vercel.app/" class="link-btn" target="_blank" rel="noopener">Démo →</a>
+                        <p>Une aventure jouable où chaque carte, indice et énigme fait progresser le joueur.</p>
+                        <div class="project-card-footer">
+                            <span>Voir le projet</span>
+                            <span class="project-arrow">↗</span>
                         </div>
                     </div>
                 </article>
 
-                <!-- Projet 2 -->
-                <article class="project-card">
-                    <div class="project-image">
-                        <img src="Calculatrice.png" alt="Calculatrice C#" />
+                <article class="project-card reveal" data-project-id="calculatrice" data-category="csharp" tabindex="0">
+                    <div class="project-visual">
+                        <img src="Calculatrice.png" alt="Aperçu de la calculatrice C#">
+                        <span class="project-number">02</span>
+                        <span class="project-type">C# / DESKTOP</span>
                     </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Calculatrice C#</h3>
-                        <p class="project-description">
-                            Développement d'une calculatrice en C# avec une interface claire et des fonctions mathématiques de base.
-                            Ce projet montre ma maîtrise des bases du langage et de la logique de programmation orientée objet.
-                        </p>
-                        <div class="project-techs">
-                            <span class="tech">C#</span>
-                            <span class="tech">Windows Forms</span>
+                    <div class="project-card-body">
+                        <div>
+                            <p class="project-overline">C# · Windows Forms</p>
+                            <h3>Calculatrice C#</h3>
                         </div>
-                        <div class="project-links">
-                            <a href="https://github.com/axelbuiron-jpg/Calculatrice" class="link-btn" target="_blank" rel="noopener">Voir le code →</a>
-                        </div>
+                        <p>Une interface simple pour découvrir la logique C# et la programmation orientée objet.</p>
+                        <div class="project-card-footer"><span>Voir le projet</span><span class="project-arrow">↗</span></div>
                     </div>
                 </article>
 
-                <!-- Projet 3 -->
-                <article class="project-card">
-                    <div class="project-image">
-                        <img src="Colhoot.png" alt="Colhoot" />
+                <article class="project-card reveal" data-project-id="colhoot" data-category="csharp" tabindex="0">
+                    <div class="project-visual">
+                        <img src="Colhoot.png" alt="Aperçu du site de quiz interactifs">
+                        <span class="project-number">03</span>
+                        <span class="project-type">C# / QUIZ</span>
                     </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Site de quiz interactifs</h3>
-                        <p class="project-description">
-                            Développement d'un site C# pour jouer comme sur Kahoot et créer ses propres quiz.
-                            Les utilisateurs peuvent lancer des parties, répondre aux questions et gérer les scores.
-                        </p>
-                        <div class="project-techs">
-                            <span class="tech">C#</span>
-                            <span class="tech">Windows Forms</span>
+                    <div class="project-card-body">
+                        <div>
+                            <p class="project-overline">C# · Windows Forms</p>
+                            <h3>Quiz interactifs</h3>
                         </div>
-                        <div class="project-links">
-                            <a href="https://github.com/axelbuiron-jpg/Colhoot" class="link-btn" target="_blank" rel="noopener">Voir le code →</a>
-                        </div>
+                        <p>Créer des quiz, lancer des parties et suivre les scores dans une expérience inspirée de Kahoot.</p>
+                        <div class="project-card-footer"><span>Voir le projet</span><span class="project-arrow">↗</span></div>
                     </div>
                 </article>
 
-                <!-- Projet 4 -->
-                <article class="project-card">
-                    <div class="project-image">
-                        <img src="gsb.png" alt="GSB" />
+                <article class="project-card reveal" data-project-id="gsb" data-category="csharp" tabindex="0">
+                    <div class="project-visual">
+                        <img src="gsb.png" alt="Aperçu de l'application GSB">
+                        <span class="project-number">04</span>
+                        <span class="project-type">C# / MÉTIER</span>
                     </div>
-                    <div class="project-content">
-                        <h3 class="project-title">GSB</h3>
-                        <p class="project-description">
-                            Application de gestion d'ordonnances en C# destinée à organiser les prescriptions et les suivis patients.
-                            Ce projet montre ma capacité à gérer des données médicales et à créer des interfaces simples et robustes.
-                        </p>
-                        <div class="project-techs">
-                            <span class="tech">C#</span>
-                            <span class="tech">Windows Forms</span>
+                    <div class="project-card-body">
+                        <div>
+                            <p class="project-overline">C# · Windows Forms</p>
+                            <h3>GSB<br>Ordonnances</h3>
                         </div>
-                        <div class="project-links">
-                            <a href="https://github.com/axelbuiron-jpg/GSB" class="link-btn" target="_blank" rel="noopener">Voir le code →</a>
-                        </div>
+                        <p>Organiser les prescriptions et les suivis patients avec une interface claire et robuste.</p>
+                        <div class="project-card-footer"><span>Voir le projet</span><span class="project-arrow">↗</span></div>
                     </div>
                 </article>
 
-                <!-- Projet 5 -->
-                <article class="project-card">
-                    <div class="project-image">
-                        <img src="Tier list.png" alt="Tier list" />
+                <article class="project-card project-featured reveal" data-project-id="tier-list" data-category="web" tabindex="0">
+                    <div class="project-visual">
+                        <img src="Tier list.png" alt="Aperçu du site de tier list">
+                        <span class="project-number">05</span>
+                        <span class="project-type">WEB / CRÉATION</span>
                     </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Site de tier list</h3>
-                        <p class="project-description">
-                            Création d'un site permettant de créer des tier listes et de les partager de façon ludique.
-                            Les utilisateurs peuvent également jouer aux tier listes pour comparer et évaluer leurs choix.
-                        </p>
-                        <div class="project-techs">
-                            <span class="tech">HTML</span>
-                            <span class="tech">CSS</span>
-                            <span class="tech">JavaScript</span>
+                    <div class="project-card-body">
+                        <div>
+                            <p class="project-overline">HTML · CSS · JavaScript</p>
+                            <h3>Tier list maker</h3>
                         </div>
-                        <div class="project-links">
-                            <a href="https://github.com/axelbuiron-jpg/Tier_list" class="link-btn" target="_blank" rel="noopener">Voir le code →</a>
-                            <a href="https://tier-list-rosy.vercel.app/" class="link-btn" target="_blank" rel="noopener">Démo →</a>
-                        </div>
+                        <p>Créer, partager et jouer à des tier lists dans une interface ludique et responsive.</p>
+                        <div class="project-card-footer"><span>Voir le projet</span><span class="project-arrow">↗</span></div>
                     </div>
                 </article>
 
-                <!-- Projet 6 -->
-                <article class="project-card">
-                    <div class="project-image">
-                        <div class="project-placeholder">📝</div>
+                <article class="project-card reveal" data-project-id="qcm" data-category="web" tabindex="0">
+                    <div class="project-visual project-visual-placeholder">
+                        <span class="placeholder-symbol">Q?</span>
+                        <span class="project-number">06</span>
+                        <span class="project-type">FULL STACK / QCM</span>
                     </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Plateforme QCM en ligne</h3>
-                        <p class="project-description">
-                            Site de QCM permettant de créer, modifier et passer des questionnaires en ligne.
-                            L'utilisateur peut gérer ses quiz, ajouter des questions et suivre ses résultats en temps réel.
-                        </p>
-                        <div class="project-techs">
-                            <span class="tech">Django</span>
-                            <span class="tech">Next.js</span>
+                    <div class="project-card-body">
+                        <div>
+                            <p class="project-overline">Django · Next.js</p>
+                            <h3>Plateforme QCM</h3>
                         </div>
+                        <p>Créer, modifier et passer des questionnaires avec un suivi des résultats en temps réel.</p>
+                        <div class="project-card-footer"><span>Voir le projet</span><span class="project-arrow">↗</span></div>
+                    </div>
+                </article>
+
+                <article class="project-card reveal" data-project-id="applifrais" data-category="web" tabindex="0">
+                    <div class="project-visual">
+                        <img src="GSB AppliFrais - Visiteur.png" alt="Aperçu de GSB AppliFrais pour le rôle visiteur">
+                        <span class="project-number">07</span>
+                        <span class="project-type">WEB / MÉTIER</span>
+                    </div>
+                    <div class="project-card-body">
+                        <div>
+                            <p class="project-overline">Application web · Gestion des frais</p>
+                            <h3>GSB AppliFrais</h3>
+                        </div>
+                        <p>Gérer les notes de frais avec des espaces visiteurs et comptables adaptés à chaque rôle.</p>
+                        <div class="project-card-footer"><span>Voir le projet</span><span class="project-arrow">↗</span></div>
                     </div>
                 </article>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Veille Technologique Section -->
-    <section id="watchtower" class="section watchtower">
-        <div class="container">
-            <h2 class="section-title">📰 Veille Informatique</h2>
-            <p class="section-subtitle">
-                Rester informé des dernières tendances, c'est essentiel dans notre métier.
-                Voici mes sources et découvertes récentes.
-            </p>
-            <div class="watchtower-grid">
-                <div class="watchtower-card">
-                    <div class="watchtower-header">
-                        <span class="source-icon">📡</span>
-                        <h3>Sources que je suis</h3>
-                    </div>
-                    <ul class="watchtower-list">
-                        <li><a href="https://techcrunch.com" target="_blank" rel="noopener">TechCrunch</a></li>
-                        <li><a href="https://dev.to" target="_blank" rel="noopener">dev.to</a></li>
-                        <li><a href="https://www.reddit.com" target="_blank" rel="noopener">reddit</a></li>
-                        <li><a href="https://www.developpez.com" target="_blank" rel="noopener">Developpez.com</a></li>
-                        <li><a href="https://www.liberation.fr" target="_blank" rel="noopener">Libération</a></li>
-                        <li><a href="https://www.frandroid.com" target="_blank" rel="noopener">Frandroid</a></li>
-                    </ul>
+        <section id="watchtower" class="watchtower section-shell">
+            <div class="section-heading reveal">
+                <div>
+                    <span class="section-number">05 / VEILLE</span>
+                    <h2>Rester curieux.<br><em>Voir venir.</em></h2>
                 </div>
-                <div class="watchtower-card">
-                    <div class="watchtower-header">
-                        <span class="source-icon">💡</span>
-                        <h3>Dernières découvertes</h3>
+                <p>
+                    Une veille centrée sur l’intelligence artificielle, la cybersécurité, les enjeux numériques et les évolutions du développement.
+                </p>
+            </div>
+
+            <div class="watchtower-layout">
+                <aside class="source-panel reveal">
+                    <span class="source-label">SOURCES / 06</span>
+                    <h3>Mes points<br>d’entrée.</h3>
+                    <div class="source-list">
+                        <a href="https://techcrunch.com" target="_blank" rel="noopener"><span>01</span> TechCrunch <b>↗</b></a>
+                        <a href="https://dev.to" target="_blank" rel="noopener"><span>02</span> dev.to <b>↗</b></a>
+                        <a href="https://www.reddit.com" target="_blank" rel="noopener"><span>03</span> Reddit <b>↗</b></a>
+                        <a href="https://www.developpez.com" target="_blank" rel="noopener"><span>04</span> Developpez <b>↗</b></a>
+                        <a href="https://www.liberation.fr" target="_blank" rel="noopener"><span>05</span> Libération <b>↗</b></a>
+                        <a href="https://www.frandroid.com" target="_blank" rel="noopener"><span>06</span> Frandroid <b>↗</b></a>
                     </div>
-                    <div class="discoveries">
-                        <div class="discovery-item">
-                            <p class="discovery-title">L'UE tente de faire passer en catimini la loi Chat Control 2.0</p>
-                            <time class="discovery-date" datetime="2026-12-10">10 décembre 2026</time>
-                            <p class="discovery-desc">La proposition européenne viserait à instaurer une surveillance permanente des communications privées. <a href="https://droit.developpez.com/actu/389961/L-UE-tente-de-faire-passer-en-catimini-la-loi-Chat-Control-2-0-par-des-voies-detournees-ce-qui-instaurerait-une-infrastructure-de-surveillance-permanente-sans-garantie-de-demasquer-les-vrais-criminels" target="_blank" rel="noopener">Lire l'article →</a></p>
+                </aside>
+
+                <div class="discovery-list">
+                    <article class="discovery-card reveal">
+                        <span class="discovery-index">01</span>
+                        <div>
+                            <time datetime="2026-12-10">10.12.2026 / CYBERSÉCURITÉ</time>
+                            <h3>L’UE tente de faire passer en catimini la loi Chat Control 2.0</h3>
+                            <p>Une proposition européenne qui viserait à instaurer une surveillance permanente des communications privées.</p>
+                            <a href="https://droit.developpez.com/actu/389961/L-UE-tente-de-faire-passer-en-catimini-la-loi-Chat-Control-2-0-par-des-voies-detournees-ce-qui-instaurerait-une-infrastructure-de-surveillance-permanente-sans-garantie-de-demasquer-les-vrais-criminels" target="_blank" rel="noopener">Lire l’article <span>↗</span></a>
                         </div>
-                        <div class="discovery-item">
-                            <p class="discovery-title">« L'IA m'a fait abandonner ma carrière »</p>
-                            <time class="discovery-date" datetime="2026-12-10">10 décembre 2026</time>
-                            <p class="discovery-desc">Un développeur front-end explique comment l'IA a supprimé le plaisir de la programmation manuelle. <a href="https://intelligence-artificielle.developpez.com/actu/389958/-L-IA-m-a-fait-abandonner-ma-carriere-rapporte-un-developpeur-front-end-qui-se-plaint-de-ce-que-cette-technologie-a-tue-le-plaisir-originel-qui-decoulait-de-la-programmation-manuelle/" target="_blank" rel="noopener">Lire l'article →</a></p>
+                    </article>
+                    <article class="discovery-card reveal">
+                        <span class="discovery-index">02</span>
+                        <div>
+                            <time datetime="2026-12-10">10.12.2026 / IA & MÉTIER</time>
+                            <h3>« L’IA m’a fait abandonner ma carrière »</h3>
+                            <p>Un développeur front-end explique comment l’IA a supprimé le plaisir de la programmation manuelle.</p>
+                            <a href="https://intelligence-artificielle.developpez.com/actu/389958/-L-IA-m-a-fait-abandonner-ma-carriere-rapporte-un-developpeur-front-end-qui-se-plaint-de-ce-que-cette-technologie-a-tue-le-plaisir-originel-qui-decoulait-de-la-programmation-manuelle/" target="_blank" rel="noopener">Lire l’article <span>↗</span></a>
                         </div>
-                        <div class="discovery-item">
-                            <p class="discovery-title">Poutine souhaite créer une IA imprégnée des « valeurs traditionnelles russes »</p>
-                            <time class="discovery-date" datetime="2026-12-10">10 décembre 2026</time>
-                            <p class="discovery-desc">Un projet visant à traduire des valeurs politiques et morales en règles binaires pour un algorithme. <a href="https://intelligence-artificielle.developpez.com/actu/389953/Poutine-souhaite-creer-une-IA-impregnee-des-valeurs-traditionnelles-russes-Ce-ne-sera-pas-une-mince-affaire-compte-tenu-de-la-difficulte-a-traduire-de-tels-concepts-en-regles-binaires-pour-un-algorithme/" target="_blank" rel="noopener">Lire l'article →</a></p>
+                    </article>
+                    <article class="discovery-card reveal">
+                        <span class="discovery-index">03</span>
+                        <div>
+                            <time datetime="2026-12-10">10.12.2026 / IA & SOCIÉTÉ</time>
+                            <h3>Poutine souhaite créer une IA imprégnée des valeurs traditionnelles russes</h3>
+                            <p>Un projet qui cherche à traduire des valeurs politiques et morales en règles binaires pour un algorithme.</p>
+                            <a href="https://intelligence-artificielle.developpez.com/actu/389953/Poutine-souhaite-creer-une-IA-impregnee-des-valeurs-traditionnelles-russes-Ce-ne-sera-pas-une-mince-affaire-compte-tenu-de-la-difficulte-a-traduire-de-tels-concepts-en-regles-binaires-pour-un-algorithme/" target="_blank" rel="noopener">Lire l’article <span>↗</span></a>
                         </div>
-                    </div>
+                    </article>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="section contact">
-        <div class="container">
-            <h2 class="section-title">Me contacter</h2>
-            <p class="section-subtitle">
-                Un projet ? Une opportunité ? Envie d'échanger ?
-            </p>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <div class="contact-item">
-                        <span class="contact-icon">📧</span>
-                        <a href="mailto:axel.buiron@gmail.com">axel.buiron@gmail.com</a>
-                    </div>
-                    <div class="contact-item">
-                        <span class="contact-icon">💼</span>
-                        <a href="https://www.linkedin.com/in/axel-buiron-777779357/" target="_blank" rel="noopener">LinkedIn</a>
-                    </div>
+        <section id="contact" class="contact section-shell">
+            <div class="contact-panel reveal">
+                <div class="contact-copy">
+                    <span class="section-number">06 / CONTACT</span>
+                    <h2>Un projet ?<br><em>Parlons-en.</em></h2>
+                    <p>Une opportunité, une idée ou simplement envie d’échanger sur le développement ? Écrivez-moi.</p>
+                    <a href="mailto:axel.buiron@gmail.com" class="contact-email">axel.buiron@gmail.com <span>↗</span></a>
+                    <a href="https://www.linkedin.com/in/axel-buiron-777779357/" target="_blank" rel="noopener" class="contact-linkedin">LinkedIn <span>↗</span></a>
                 </div>
-                <form class="contact-form" id="contact-form">
-                    <div class="form-group">
+                <form id="contact-form" class="contact-form">
+                    <div class="form-row">
                         <label for="name">Nom</label>
-                        <input type="text" id="name" name="name" required>
+                        <input type="text" id="name" name="name" placeholder="Votre nom" required>
                     </div>
-                    <div class="form-group">
-                        <label for="email">Email</label>
-                        <input type="email" id="email" name="email" required>
+                    <div class="form-row">
+                        <label for="email">E-mail</label>
+                        <input type="email" id="email" name="email" placeholder="vous@example.com" required>
                     </div>
-                    <div class="form-group">
+                    <div class="form-row">
                         <label for="message">Message</label>
-                        <textarea id="message" name="message" rows="5" required></textarea>
+                        <textarea id="message" name="message" rows="4" placeholder="Votre message..." required></textarea>
                     </div>
-                    <button type="submit" class="btn btn-primary">Envoyer</button>
+                    <button type="submit" class="button button-primary">Préparer le message <span>↗</span></button>
+                    <p class="form-note">Le formulaire ouvre votre logiciel de messagerie.</p>
                 </form>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
-    <!-- Footer -->
     <footer class="footer">
-        <div class="container">
-            <p>&copy; 2026 Axel - Portfolio BTS SIO SLAM</p>
-            <p class="footer-note">Fait avec passion et beaucoup de café ☕</p>
-        </div>
+        <div class="footer-brand">AXEL BUIRON<span>.</span></div>
+        <p>Portfolio BTS SIO SLAM — 2026</p>
+        <a href="#home">Retour en haut <span>↑</span></a>
     </footer>
 
-    <!-- Easter Egg Hidden Element -->
-    <div id="easter-egg" class="easter-egg hidden">
-        <div class="easter-egg-content">
-            <span class="easter-icon">🧩</span>
-            <h3>Bien joué !</h3>
-            <p>Tu as trouvé l'énigme cachée !</p>
-            <p class="easter-message">"Le sport, c'est comme le code :<br>la clé, c'est la régularité."</p>
-            <button class="btn btn-secondary" id="close-easter">Fermer</button>
+    <dialog id="project-modal" class="project-modal" aria-labelledby="project-modal-title">
+        <div class="project-modal-top">
+            <span id="project-modal-index">PROJET / 01</span>
+            <button type="button" class="project-modal-close" aria-label="Fermer la fenêtre">×</button>
         </div>
-    </div>
-
-    <!-- Riddle Modal (integrated, more reliable than prompt) -->
-    <div id="riddle-modal" class="riddle-modal">
-        <div class="riddle-content">
-            <h3>🧩 ÉNIGME ACTIVÉE ! 🧩</h3>
-            <p>"Je suis plus fort quand je suis partagé,
-            Je m'use si je ne suis pas pratiqué,
-            Dans le code comme dans le sport,
-            Je suis la clé de ta réussite."
-            </p>
-            <label for="riddle-answer">Tape ta réponse :</label>
-            <input type="text" id="riddle-answer" placeholder="Ta réponse...">
-            <div class="riddle-actions">
-                <button class="btn btn-secondary" id="riddle-cancel">Annuler</button>
-                <button class="btn btn-primary" id="riddle-submit">Valider</button>
+        <div class="project-modal-layout">
+            <div class="project-modal-main">
+                <p class="project-modal-kicker">RÉALISATION</p>
+                <h2 id="project-modal-title"></h2>
+                <p id="project-modal-summary" class="project-modal-summary"></p>
+                <div class="project-modal-block">
+                    <h3>Objectif</h3>
+                    <p id="project-modal-objective"></p>
+                </div>
+                <div class="project-modal-block">
+                    <h3>Contexte & réalisation</h3>
+                    <p id="project-modal-context"></p>
+                </div>
+                <div id="project-modal-gallery" class="project-modal-gallery" hidden>
+                    <h3>Captures d’écran</h3>
+                    <div id="project-modal-gallery-images" class="project-modal-gallery-images"></div>
+                </div>
             </div>
-            <p id="riddle-feedback" class="riddle-feedback" aria-live="polite"></p>
+            <aside class="project-modal-side">
+                <div>
+                    <h3>Technologies</h3>
+                    <div id="project-modal-techs" class="modal-techs"></div>
+                </div>
+                <div>
+                    <h3>Compétences E5</h3>
+                    <div id="project-modal-skills" class="modal-skills"></div>
+                </div>
+                <div id="project-modal-links" class="modal-links"></div>
+            </aside>
+        </div>
+    </dialog>
+
+    <div id="riddle-modal" class="riddle-modal" aria-hidden="true">
+        <div class="riddle-panel">
+            <button type="button" id="riddle-close" aria-label="Fermer">×</button>
+            <span class="riddle-label">MODE ÉNIGME / 01</span>
+            <h2>La clé de la réussite ?</h2>
+            <p>Je suis plus fort quand je suis partagé, je m'use si je ne suis pas pratiqué. Dans le code comme dans le sport, je suis la clé de ta réussite.</p>
+            <input type="text" id="riddle-answer" placeholder="Votre réponse..." autocomplete="off">
+            <button type="button" id="riddle-submit" class="button button-primary">Valider <span>↗</span></button>
+            <p id="riddle-feedback" aria-live="polite"></p>
         </div>
     </div>
 
-    <!-- EmailJS Library -->
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/index.min.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
