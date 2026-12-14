@@ -125,14 +125,14 @@ function initProjectModal() {
             summary: "Une calculatrice de bureau développée pour découvrir la programmation en C#.",
             objective: "Réaliser une interface claire permettant d'effectuer les opérations mathématiques de base.",
             context: "Projet d'apprentissage construit avec C# et Windows Forms. Il met en pratique la logique de programmation, les événements et la programmation orientée objet.",
-            skills: ['C2', 'C4', 'C6']
+            skills: ['C1', 'C4', 'C6']
         },
         colhoot: {
             index: '03',
             summary: "Une application de quiz inspirée de Kahoot pour créer et lancer des parties interactives.",
             objective: "Permettre à un animateur de proposer des questions et aux joueurs de répondre tout en suivant les scores.",
             context: "Application C# avec Windows Forms qui met en œuvre la gestion des quiz, des réponses, des participants et des résultats.",
-            skills: ['C2', 'C4', 'C6']
+            skills: ['C1', 'C4', 'C6']
         },
         gsb: {
             index: '04',
@@ -152,21 +152,21 @@ function initProjectModal() {
             summary: "Un site web permettant de créer, partager et jouer à des tier lists.",
             objective: "Offrir une interface ludique pour classer des éléments et comparer les choix des utilisateurs.",
             context: "Projet front-end réalisé en HTML, CSS et JavaScript, avec une attention particulière aux interactions, à la présentation des données et à l'expérience utilisateur.",
-            skills: ['C2', 'C4', 'C5', 'C6']
+            skills: ['C1', 'C4', 'C5', 'C6']
         },
         qcm: {
             index: '05',
             summary: "Une plateforme de QCM en ligne pour créer, modifier et passer des questionnaires.",
             objective: "Permettre la gestion des quiz, des questions et des résultats en temps réel.",
             context: "Projet réalisé avec Django et Next.js afin de découvrir les technologies utilisées dans l'entreprise et relier une interface moderne à une logique applicative.",
-            skills: ['C2', 'C3', 'C4']
+            skills: ['C1', 'C2', 'C4']
         },
         applifrais: {
             index: '07',
             summary: "Une application web de gestion des notes de frais pour les visiteurs médicaux et les comptables.",
             objective: "Permettre aux visiteurs de créer et suivre leurs notes de frais, puis aux comptables de consulter et traiter les fiches.",
             context: "Projet web réalisé avec des interfaces distinctes selon les rôles. Les visiteurs peuvent saisir leurs frais, tandis que les comptables disposent d'une vue globale pour suivre les états, les montants et les fiches.",
-            skills: ['C1', 'C2', 'C4', 'C5', 'C6'],
+            skills: ['C1', 'C3', 'C5'],
             gallery: [
                 {
                     src: 'GSB AppliFrais - Comptable.png',
