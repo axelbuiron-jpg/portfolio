@@ -139,7 +139,13 @@ function initProjectModal() {
             summary: "Un gestionnaire d'ordonnances destiné à organiser les prescriptions et les suivis de patients.",
             objective: "Centraliser les informations médicales utiles et faciliter la gestion des ordonnances.",
             context: "Application C# avec Windows Forms réalisée autour de données médicales, d'interfaces simples et d'une gestion structurée des informations.",
-            skills: ['C1', 'C4', 'C5', 'C6']
+            skills: ['C1', 'C4', 'C5', 'C6'],
+            gallery: [
+                {
+                    src: 'GSB Ordonnances - Inscription.png',
+                    alt: "Formulaire d'inscription de l'application GSB Ordonnances"
+                }
+            ]
         },
         'tier-list': {
             index: '06',
@@ -200,14 +206,22 @@ function initProjectModal() {
         const gallery = document.getElementById('project-modal-gallery');
         const galleryImages = document.getElementById('project-modal-gallery-images');
         galleryImages.replaceChildren();
-        (details.gallery || []).forEach(imageData => {
+        const coverImage = card.querySelector('.project-visual img');
+        const additionalImages = [...(details.gallery || [])];
+        if (coverImage && !additionalImages.some(image => image.src === coverImage.getAttribute('src'))) {
+            additionalImages.unshift({
+                src: coverImage.getAttribute('src'),
+                alt: coverImage.alt
+            });
+        }
+        additionalImages.forEach(imageData => {
             const image = document.createElement('img');
             image.src = imageData.src;
             image.alt = imageData.alt;
             image.loading = 'lazy';
             galleryImages.appendChild(image);
         });
-        gallery.hidden = !details.gallery?.length;
+        gallery.hidden = !additionalImages.length;
 
         const techContainer = document.getElementById('project-modal-techs');
         techContainer.replaceChildren();
